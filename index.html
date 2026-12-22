@@ -15,7 +15,9 @@
 <meta property="og:image:alt" content="Flow around an airfoil with the name Veloy Fernandes">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://veloyfernandes.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310273A'/%3E%3Cpath d='M4 17c2-6 9-7 14-5 4 1 7 3 10 6-4 0-8 1-13 1-5 1-10 1-11-2z' fill='%23E9EFF1'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F3F6F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E2130" media="(prefers-color-scheme: dark)">
 <style>
@@ -43,8 +45,11 @@
 
   /* Top bar */
   .top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
-  .top .wrap { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.25rem; padding-bottom: 1.25rem; gap: 1rem; }
-  .top .name { white-space: nowrap; font-family: var(--display); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; padding-bottom: 1.25rem; gap: 1rem; }
+  .top .name { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-family: var(--display); font-weight: 700; text-decoration: none; letter-spacing: 0.01em; }
+  .top .mark { width: 28px; height: 28px; flex: none; }
+  .mark-bar { fill: var(--ink); }
+  .mark-blade { fill: var(--accent); }
   .top nav { display: flex; gap: 1.6rem; flex-wrap: wrap; font-size: 0.95rem; }
   .top nav a { text-decoration: none; font-weight: 500; color: var(--ink-soft); }
   .top nav a:hover { color: var(--ink); }
@@ -197,6 +202,7 @@
   "@type": "Person",
   "name": "Veloy Fernandes",
   "url": "https://veloyfernandes.com/",
+  "image": "https://veloyfernandes.com/brand/icon-512.png",
   "jobTitle": "Research Assistant",
   "description": "CFD and process simulation engineer in Esbjerg, Denmark.",
   "worksFor": { "@type": "CollegeOrUniversity", "name": "Aalborg University" },
@@ -215,7 +221,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="#top">Veloy Fernandes</a>
+    <a class="name" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-bar" d="M5 9.5H18.5L33.5 55.5H25.5Z"/><path class="mark-blade" d="M34.50 55.50C34.51 55.39 34.52 55.27 34.58 54.82C34.64 54.38 34.72 53.69 34.85 52.83C34.98 51.96 35.13 50.86 35.35 49.63C35.57 48.39 35.83 46.94 36.16 45.41C36.48 43.87 36.87 42.16 37.32 40.41C37.77 38.66 38.28 36.77 38.86 34.91C39.44 33.05 40.09 31.10 40.80 29.23C41.50 27.36 42.26 25.47 43.10 23.69C43.95 21.91 44.90 20.12 45.87 18.55C46.84 16.98 47.90 15.52 48.93 14.29C49.95 13.05 51.04 11.97 52.03 11.12C53.03 10.27 54.03 9.62 54.90 9.18C55.78 8.74 56.60 8.51 57.28 8.48C57.97 8.45 58.57 8.65 59.00 9.00C59.43 9.35 59.74 9.90 59.87 10.56C60.01 11.22 59.97 12.05 59.81 12.97C59.64 13.90 59.31 14.96 58.87 16.10C58.43 17.24 57.84 18.50 57.17 19.81C56.50 21.12 55.70 22.53 54.86 23.98C54.02 25.43 53.09 26.94 52.13 28.51C51.17 30.07 50.12 31.75 49.09 33.36C48.05 34.98 46.96 36.64 45.93 38.22C44.89 39.80 43.84 41.38 42.87 42.85C41.90 44.32 40.95 45.76 40.10 47.05C39.25 48.33 38.45 49.54 37.76 50.58C37.08 51.62 36.47 52.53 35.99 53.26C35.51 53.98 35.13 54.56 34.88 54.93C34.63 55.31 34.56 55.41 34.50 55.50Z"/></svg>Veloy Fernandes</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
     <nav id="nav" aria-label="Sections">
       <a href="#work">Projects</a>

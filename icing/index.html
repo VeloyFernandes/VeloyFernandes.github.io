@@ -9,22 +9,29 @@
 <meta property="og:description" content="Set the cloud and the airfoil, and watch supercooled droplets build rime ice on the leading edge.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://veloyfernandes.com/icing/">
+<meta property="og:image" content="https://veloyfernandes.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://veloyfernandes.com/icing/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310273A'/%3E%3Cpath d='M7 16c2-5 8-6 13-5 3 1 5 3 6 5-1 2-3 3-6 3-5 1-11 1-13-3z' fill='%23E9EFF1'/%3E%3Cpath d='M7 16c1-3 3-4 5-5-3 0-7 2-8 5 1 2 3 3 5 3-1-1-2-2-2-3z' fill='%235FA3DD'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="../">Veloy Fernandes</a>
-    <nav aria-label="Sections">
+<header class="site-top">
+  <div class="site-bar">
+    <a class="site-name" href="../"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-bar" d="M5 9.5H18.5L33.5 55.5H25.5Z"/><path class="mark-blade" d="M34.50 55.50C34.51 55.39 34.52 55.27 34.58 54.82C34.64 54.38 34.72 53.69 34.85 52.83C34.98 51.96 35.13 50.86 35.35 49.63C35.57 48.39 35.83 46.94 36.16 45.41C36.48 43.87 36.87 42.16 37.32 40.41C37.77 38.66 38.28 36.77 38.86 34.91C39.44 33.05 40.09 31.10 40.80 29.23C41.50 27.36 42.26 25.47 43.10 23.69C43.95 21.91 44.90 20.12 45.87 18.55C46.84 16.98 47.90 15.52 48.93 14.29C49.95 13.05 51.04 11.97 52.03 11.12C53.03 10.27 54.03 9.62 54.90 9.18C55.78 8.74 56.60 8.51 57.28 8.48C57.97 8.45 58.57 8.65 59.00 9.00C59.43 9.35 59.74 9.90 59.87 10.56C60.01 11.22 59.97 12.05 59.81 12.97C59.64 13.90 59.31 14.96 58.87 16.10C58.43 17.24 57.84 18.50 57.17 19.81C56.50 21.12 55.70 22.53 54.86 23.98C54.02 25.43 53.09 26.94 52.13 28.51C51.17 30.07 50.12 31.75 49.09 33.36C48.05 34.98 46.96 36.64 45.93 38.22C44.89 39.80 43.84 41.38 42.87 42.85C41.90 44.32 40.95 45.76 40.10 47.05C39.25 48.33 38.45 49.54 37.76 50.58C37.08 51.62 36.47 52.53 35.99 53.26C35.51 53.98 35.13 54.56 34.88 54.93C34.63 55.31 34.56 55.41 34.50 55.50Z"/></svg>Veloy Fernandes</a>
+    <nav class="site-nav" id="site-nav" aria-label="Page">
       <a href="#simulator">Simulator</a>
-      <a href="#catch">Where the water lands</a>
+      <a href="#catch">Water catch</a>
       <a href="#data">Measurements</a>
       <a href="#check">Checks</a>
       <a href="#method">Method</a>
+      <a class="all" href="../#work">All projects</a>
     </nav>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -35,9 +42,14 @@
       <p class="lede">In a cold cloud, supercooled droplets too heavy to follow the air around a blade strike its leading edge and freeze on contact. This page grows that ice on a NACA 2412 section in your browser, from the flow field up, and re-reads the CFD and wind-tunnel results of a 2024 group project at Aalborg University that I worked on.</p>
       <div class="actions">
         <a class="btn solid" href="#simulator">Open the simulator</a>
-        <a class="btn" href="https://github.com/VeloyFernandes/airfoil-icing">View the code on GitHub</a>
-        <a class="btn" href="../#work">Back to my portfolio</a>
+        <a class="btn" href="https://github.com/VeloyFernandes/airfoil-icing">Source code</a>
       </div>
+      <dl class="facts">
+        <div><dt>Project</dt><dd>Group project, Aalborg University, 2024</dd></div>
+        <div><dt>Team</dt><dd>Aung Kyawo, Denizhan Arslanbek, Veloy Fernandes, Zahra Bohlooli Zanjani</dd></div>
+        <div><dt>Methods</dt><dd>Ansys Fluent, FENSAP-ICE, wind-tunnel tests</dd></div>
+        <div><dt>Recognition</dt><dd>Best Abstract &amp; Presentation, CES 2024</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -94,7 +106,7 @@
 
   <section id="data">
     <div class="wrap">
-      <h2>The 2024 measurements, re-read</h2>
+      <h2>The 2024 measurements, <span style="white-space:nowrap">re-read</span></h2>
       <p class="intro">The project compared Ansys Fluent simulations with tests of 3D-printed clean and iced models in the open wind tunnel at AAU Esbjerg: 9 cm chord, 25 cm span, 20 m/s. The ice shapes came from Ansys FENSAP-ICE. The lines and points below are the project's own data; the dashed line is the boundary-layer model on this page.</p>
       <div class="charts">
         <figure class="panel">
@@ -144,12 +156,26 @@
       <p class="credit" style="margin-top:1.5rem">Data from “CFD and Experimental Analysis of the Ice Accretion Effects on Wind Turbine Performance”, group FPS-1, Sustainable Energy Engineering, Aalborg University Esbjerg, December 2024: Aung Kyawo, Denizhan Arslanbek, Veloy Fernandes and Zahra Bohlooli Zanjani, supervised by Matthias Mandø. The simulator and the re-analysis on this page are my own later work and are not part of the report.</p>
     </div>
   </section>
+<section class="more" aria-labelledby="more-h">
+  <div class="more-in">
+    <h2 id="more-h">Other projects to try</h2>
+    <ul>
+      <li><a href="../green-methanol/"><strong>Green methanol from biogas CO₂</strong><span>Size a wind and solar powered methanol plant and see its energy balance and cost.</span></a></li>
+      <li><a href="../buckling/"><strong>Buckling of corrugated panels</strong><span>Load a flat, trapezoidal or round panel and see how it buckles.</span></a></li>
+      <li><a href="../cctv-demo.html"><strong>Linux CCTV viewer</strong><span>Try the camera grid, recording and pan-tilt-zoom with synthetic feeds.</span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">Veloy Fernandes. References and declarations are in the repository. <a href="../">Portfolio</a> · <a href="https://github.com/VeloyFernandes/airfoil-icing">Code</a></div>
+<footer class="site-foot">
+  <div>
+    <p>Based on “CFD and Experimental Analysis of the Ice Accretion Effects on Wind Turbine Performance”, group FPS-1, Aalborg University Esbjerg, December 2024. References and declarations are in the repository.</p>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/VeloyFernandes/airfoil-icing">Source code</a><a href="../#contact">Contact</a></nav>
+  </div>
 </footer>
 
+<script src="../assets/site.js"></script>
 <script src="assets/model.js"></script>
 <script src="assets/app.js"></script>
 </body>

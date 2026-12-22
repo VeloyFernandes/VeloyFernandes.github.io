@@ -9,9 +9,13 @@
 <meta property="og:description" content="Size the wind, solar and electrolyser capacity and watch the methanol output and cost respond.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://veloyfernandes.com/green-methanol/">
+<meta property="og:image" content="https://veloyfernandes.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://veloyfernandes.com/green-methanol/">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d7a5f'/%3E%3Cpath d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
   (function () {
     try {
@@ -21,31 +25,29 @@
     } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
   })();
 </script>
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar" id="top">
-  <div class="topbar-inner">
-    <a class="brand" href="#top" aria-label="Green Methanol Power-to-X, back to top">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></span>
-      <span class="brand-text">Green Methanol <span class="brand-sub">Power-to-X</span></span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#overview">Overview</a>
-      <a href="#process">Process</a>
-      <a href="#balance">Energy balance</a>
+<header class="site-top">
+  <div class="site-bar">
+    <a class="site-name" href="../"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-bar" d="M5 9.5H18.5L33.5 55.5H25.5Z"/><path class="mark-blade" d="M34.50 55.50C34.51 55.39 34.52 55.27 34.58 54.82C34.64 54.38 34.72 53.69 34.85 52.83C34.98 51.96 35.13 50.86 35.35 49.63C35.57 48.39 35.83 46.94 36.16 45.41C36.48 43.87 36.87 42.16 37.32 40.41C37.77 38.66 38.28 36.77 38.86 34.91C39.44 33.05 40.09 31.10 40.80 29.23C41.50 27.36 42.26 25.47 43.10 23.69C43.95 21.91 44.90 20.12 45.87 18.55C46.84 16.98 47.90 15.52 48.93 14.29C49.95 13.05 51.04 11.97 52.03 11.12C53.03 10.27 54.03 9.62 54.90 9.18C55.78 8.74 56.60 8.51 57.28 8.48C57.97 8.45 58.57 8.65 59.00 9.00C59.43 9.35 59.74 9.90 59.87 10.56C60.01 11.22 59.97 12.05 59.81 12.97C59.64 13.90 59.31 14.96 58.87 16.10C58.43 17.24 57.84 18.50 57.17 19.81C56.50 21.12 55.70 22.53 54.86 23.98C54.02 25.43 53.09 26.94 52.13 28.51C51.17 30.07 50.12 31.75 49.09 33.36C48.05 34.98 46.96 36.64 45.93 38.22C44.89 39.80 43.84 41.38 42.87 42.85C41.90 44.32 40.95 45.76 40.10 47.05C39.25 48.33 38.45 49.54 37.76 50.58C37.08 51.62 36.47 52.53 35.99 53.26C35.51 53.98 35.13 54.56 34.88 54.93C34.63 55.31 34.56 55.41 34.50 55.50Z"/></svg>Veloy Fernandes</a>
+    <nav class="site-nav" id="site-nav" aria-label="Page">
+      <a href="#balance">Simulator</a>
       <a href="#solar">Solar</a>
       <a href="#wind">Wind</a>
       <a href="#sites">Sites</a>
       <a href="#economics">Economics</a>
       <a href="#method">Method</a>
+      <a class="all" href="../#work">All projects</a>
     </nav>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -54,13 +56,18 @@
 <!-- ============================================================ OVERVIEW -->
 <section class="hero" id="overview">
   <div class="wrap">
-    <p class="eyebrow">Power-to-X · Aabenraa Kassø, Denmark · 55.03° N, 9.28° E · simulation year 2023</p>
     <h1>Upgrading biogas CO₂ to green methanol with wind &amp; solar powered alkaline electrolysis</h1>
-    <p class="lead">An hourly simulation of a co-located 304&nbsp;MW solar farm and 20-turbine wind farm feeding a 53&nbsp;MW alkaline electrolyser and methanol synthesis plant — with the full energy balance, grid interaction, site comparison and levelised cost of methanol. Every chart on this page is computed from the project's model, and the scenario controls let you resize the plant live.</p>
+    <p class="lead">An hourly simulation of a co-located 304&nbsp;MW solar farm and 20-turbine wind farm feeding a 53&nbsp;MW alkaline electrolyser and methanol synthesis plant, with the full energy balance, grid interaction, site comparison and levelised cost of methanol. Every chart on this page is computed from the project's model, and the scenario controls let you resize the plant live.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#balance">Open the simulator</a>
-      <a class="btn" href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis" rel="noopener">View source on GitHub</a>
+      <a class="btn" href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis" rel="noopener">Source code</a>
     </div>
+    <dl class="facts">
+      <div><dt>Project</dt><dd>Group project, Aalborg University, 2025</dd></div>
+      <div><dt>Team</dt><dd>Aung Kyawo, Veloy Fernandes, Denizhan Arslanbek</dd></div>
+      <div><dt>Site</dt><dd>Aabenraa Kassø, Denmark, simulated for 2023</dd></div>
+      <div><dt>Tools</dt><dd>Aspen Plus, pvlib, windpowerlib</dd></div>
+    </dl>
     <div class="kpis" id="heroKpis" aria-label="Baseline results">
       <div class="kpi"><span class="kpi-label">Renewable generation</span><span class="kpi-value" id="hk-gen">–</span><span class="kpi-note" id="hk-gen-n">per year</span></div>
       <div class="kpi"><span class="kpi-label"><i class="dot c-solar"></i>Solar farm</span><span class="kpi-value" id="hk-solar">–</span><span class="kpi-note" id="hk-solar-n"></span></div>
@@ -447,25 +454,28 @@
     </div>
   </div>
 </section>
+<section class="more" aria-labelledby="more-h">
+  <div class="more-in">
+    <h2 id="more-h">Other projects to try</h2>
+    <ul>
+      <li><a href="../icing/"><strong>Ice accretion on wind turbine airfoils</strong><span>Grow rime ice on an airfoil and compare it with CFD and wind-tunnel results.</span></a></li>
+      <li><a href="../buckling/"><strong>Buckling of corrugated panels</strong><span>Load a flat, trapezoidal or round panel and see how it buckles.</span></a></li>
+      <li><a href="../cctv-demo.html"><strong>Linux CCTV viewer</strong><span>Try the camera grid, recording and pan-tilt-zoom with synthetic feeds.</span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div>
-      <strong>Upgrading Biogas CO₂ to Green Methanol via Wind &amp; Solar-Powered Alkaline Electrolysis</strong>
-      <p>Aung Kyawo · <a href="https://veloyfernandes.com/">Veloy Fernandes</a> · Denizhan Arslanbek</p>
-    </div>
-    <div class="footer-links">
-      <a href="https://veloyfernandes.com/">veloyfernandes.com</a>
-      <a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis" rel="noopener">GitHub repository</a>
-      <a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis/blob/main/Wind_Solar_v24.ipynb" rel="noopener">Notebook</a>
-      <span>MIT License</span>
-    </div>
+<footer class="site-foot">
+  <div>
+    <p>Upgrading Biogas CO₂ to Green Methanol via Wind and Solar-Powered Alkaline Electrolysis. Aung Kyawo, Veloy Fernandes and Denizhan Arslanbek. MIT License.</p>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis">Source code</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis/blob/main/Wind_Solar_v24.ipynb">Notebook</a><a href="../#contact">Contact</a></nav>
   </div>
 </footer>
 
 <noscript><p class="noscript">This page needs JavaScript to draw its charts and run the simulator.</p></noscript>
 
+<script src="../assets/site.js"></script>
 <script src="vendor/echarts.min.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/map.js"></script>

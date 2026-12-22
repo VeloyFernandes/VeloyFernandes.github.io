@@ -9,22 +9,29 @@
 <meta property="og:description" content="Change the panel, the load direction and the supports, and watch the buckling load and mode shape respond.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://veloyfernandes.com/buckling/">
+<meta property="og:image" content="https://veloyfernandes.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://veloyfernandes.com/buckling/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310273A'/%3E%3Cpath d='M4 18l4-6h4l4 6h4l4-6h4' fill='none' stroke='%23E9EFF1' stroke-width='2.500' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="../">Veloy Fernandes</a>
-    <nav aria-label="Sections">
+<header class="site-top">
+  <div class="site-bar">
+    <a class="site-name" href="../"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-bar" d="M5 9.5H18.5L33.5 55.5H25.5Z"/><path class="mark-blade" d="M34.50 55.50C34.51 55.39 34.52 55.27 34.58 54.82C34.64 54.38 34.72 53.69 34.85 52.83C34.98 51.96 35.13 50.86 35.35 49.63C35.57 48.39 35.83 46.94 36.16 45.41C36.48 43.87 36.87 42.16 37.32 40.41C37.77 38.66 38.28 36.77 38.86 34.91C39.44 33.05 40.09 31.10 40.80 29.23C41.50 27.36 42.26 25.47 43.10 23.69C43.95 21.91 44.90 20.12 45.87 18.55C46.84 16.98 47.90 15.52 48.93 14.29C49.95 13.05 51.04 11.97 52.03 11.12C53.03 10.27 54.03 9.62 54.90 9.18C55.78 8.74 56.60 8.51 57.28 8.48C57.97 8.45 58.57 8.65 59.00 9.00C59.43 9.35 59.74 9.90 59.87 10.56C60.01 11.22 59.97 12.05 59.81 12.97C59.64 13.90 59.31 14.96 58.87 16.10C58.43 17.24 57.84 18.50 57.17 19.81C56.50 21.12 55.70 22.53 54.86 23.98C54.02 25.43 53.09 26.94 52.13 28.51C51.17 30.07 50.12 31.75 49.09 33.36C48.05 34.98 46.96 36.64 45.93 38.22C44.89 39.80 43.84 41.38 42.87 42.85C41.90 44.32 40.95 45.76 40.10 47.05C39.25 48.33 38.45 49.54 37.76 50.58C37.08 51.62 36.47 52.53 35.99 53.26C35.51 53.98 35.13 54.56 34.88 54.93C34.63 55.31 34.56 55.41 34.50 55.50Z"/></svg>Veloy Fernandes</a>
+    <nav class="site-nav" id="site-nav" aria-label="Page">
       <a href="#simulator">Simulator</a>
-      <a href="#direction">Direction and geometry</a>
-      <a href="#check">Dissertation check</a>
+      <a href="#direction">Geometry</a>
+      <a href="#check">Results check</a>
       <a href="#corrections">Corrections</a>
       <a href="#method">Method</a>
+      <a class="all" href="../#work">All projects</a>
     </nav>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -35,9 +42,14 @@
       <p class="lede">A corrugated sheet can resist buckling tens of times better than a flat one, or worse than the flat one. It depends on which way you push. This page is my 2023 dissertation at Swansea University, rebuilt as a simulator and corrected: two finite element solvers run in your browser, so every number below is computed for the panel you choose.</p>
       <div class="actions">
         <a class="btn solid" href="#simulator">Open the simulator</a>
-        <a class="btn" href="https://github.com/VeloyFernandes/corrugated-panel-buckling">View the code on GitHub</a>
-        <a class="btn" href="../#work">Back to my portfolio</a>
+        <a class="btn" href="https://github.com/VeloyFernandes/corrugated-panel-buckling">Source code</a>
       </div>
+      <dl class="facts">
+        <div><dt>Project</dt><dd>Dissertation, Swansea University, 2023</dd></div>
+        <div><dt>Supervisor</dt><dd>Dr Yuying Xia</dd></div>
+        <div><dt>Original study</dt><dd>Ansys Mechanical, MATLAB and analytical solutions</dd></div>
+        <div><dt>This page</dt><dd>Finite element and finite strip solvers in the browser</dd></div>
+      </dl>
     </div>
   </div>
 
@@ -175,12 +187,26 @@
       </div>
     </div>
   </section>
+<section class="more" aria-labelledby="more-h">
+  <div class="more-in">
+    <h2 id="more-h">Other projects to try</h2>
+    <ul>
+      <li><a href="../green-methanol/"><strong>Green methanol from biogas CO₂</strong><span>Size a wind and solar powered methanol plant and see its energy balance and cost.</span></a></li>
+      <li><a href="../icing/"><strong>Ice accretion on wind turbine airfoils</strong><span>Grow rime ice on an airfoil and compare it with CFD and wind-tunnel results.</span></a></li>
+      <li><a href="../cctv-demo.html"><strong>Linux CCTV viewer</strong><span>Try the camera grid, recording and pan-tilt-zoom with synthetic feeds.</span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">Veloy Fernandes. Based on “Buckling Analysis of Corrugated Panels”, dissertation, Swansea University, June 2023, supervised by Dr Yuying Xia. <a href="../">Portfolio</a> · <a href="https://github.com/VeloyFernandes/corrugated-panel-buckling">Code</a></div>
+<footer class="site-foot">
+  <div>
+    <p>Based on “Buckling Analysis of Corrugated Panels”, dissertation, Swansea University, June 2023, supervised by Dr Yuying Xia. References and declarations are in the repository.</p>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/VeloyFernandes/corrugated-panel-buckling">Source code</a><a href="../#contact">Contact</a></nav>
+  </div>
 </footer>
 
+<script src="../assets/site.js"></script>
 <script src="assets/model.js"></script>
 <script src="assets/app.js"></script>
 </body>

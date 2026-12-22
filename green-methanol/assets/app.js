@@ -694,18 +694,19 @@
     });
 
     // nav highlight
-    var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var links = {}; document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
     if (window.IntersectionObserver) {
       var so = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === e.target.id); }); } });
       }, { rootMargin: '-40% 0px -55% 0px' });
-      Object.keys(links).forEach(function (id) { var s = $(id); if (s) so.observe(s); });
+      document.querySelectorAll('main > section[id]').forEach(function (s) { so.observe(s); });
     }
 
     fillStatic();
     updateScenarioDom();
     lcomChanged();
     observeCharts();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { readTheme(); invalidate(null); }); // redraw chart labels in the page font
   }
 
   window.__app = {

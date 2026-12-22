@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linux CCTV Viewer | Live demo</title>
+<title>Linux CCTV Viewer | Live demo | Veloy Fernandes</title>
 <meta name="description" content="A browser demo of Veloy Fernandes' Linux CCTV viewer: a live camera grid with fullscreen, pan-tilt-zoom, recording and snapshots, using synthetic camera feeds.">
 <meta property="og:title" content="Linux CCTV Viewer | Live demo">
 <meta property="og:description" content="Try the camera wall in your browser with synthetic feeds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://veloyfernandes.com/cctv-demo.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://veloyfernandes.com/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://veloyfernandes.com/cctv-demo.html">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
   :root {
     color-scheme: dark;
     --bg: #121218; --bar: #1b1b24; --side: #17171f; --line: #2b2b38; --line2: #383847;
@@ -33,19 +36,12 @@
   button { font: inherit; color: inherit; cursor: pointer; }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
+  .site-top { position: relative; flex: none; }
+  .site-bar { max-width: none; padding-left: 16px; padding-right: 16px; }
+
   /* Intro strip */
-  .intro {
-    display: flex; align-items: center; gap: 0.75rem 1.25rem; flex-wrap: wrap;
-    padding: 0.55rem 16px; background: #0b1a26; border-bottom: 1px solid #1d3346; color: #c9d6dc;
-  }
-  .intro strong { color: #fff; font-weight: 600; }
-  .intro p { margin: 0; flex: 1 1 22rem; }
-  .intro .links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-  .intro .links a {
-    text-decoration: none; padding: 0.3rem 0.8rem; border: 1px solid #5b7688; border-radius: 999px; white-space: nowrap;
-  }
-  .intro .links a:hover { border-color: var(--blue); }
-  .intro .links a.main { background: #e9eff1; color: #10273a; border-color: #e9eff1; font-weight: 600; }
+  .intro { flex: none; margin: 0; padding: 8px 16px; color: #c9d6dc; border-bottom: 1px solid var(--line); background: var(--deep); }
+  .intro h1 { display: inline; font: inherit; font-weight: 600; color: #fff; }
 
   /* Toolbar */
   .toolbar {
@@ -185,13 +181,18 @@
 </head>
 <body>
 
-<div class="intro">
-  <p><strong>Linux CCTV Viewer, live demo.</strong> This runs in your browser with synthetic camera feeds, like the app's <code>--demo</code> mode. The real app is a Python and PySide6 desktop program that connects to ONVIF IP cameras.</p>
-  <div class="links">
-    <a class="main" href="https://github.com/VeloyFernandes/Linux_Local_CCTV_Viewer">Code on GitHub</a>
-    <a href="./#side">Back to the site</a>
+<header class="site-top">
+  <div class="site-bar">
+    <a class="site-name" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-bar" d="M5 9.5H18.5L33.5 55.5H25.5Z"/><path class="mark-blade" d="M34.50 55.50C34.51 55.39 34.52 55.27 34.58 54.82C34.64 54.38 34.72 53.69 34.85 52.83C34.98 51.96 35.13 50.86 35.35 49.63C35.57 48.39 35.83 46.94 36.16 45.41C36.48 43.87 36.87 42.16 37.32 40.41C37.77 38.66 38.28 36.77 38.86 34.91C39.44 33.05 40.09 31.10 40.80 29.23C41.50 27.36 42.26 25.47 43.10 23.69C43.95 21.91 44.90 20.12 45.87 18.55C46.84 16.98 47.90 15.52 48.93 14.29C49.95 13.05 51.04 11.97 52.03 11.12C53.03 10.27 54.03 9.62 54.90 9.18C55.78 8.74 56.60 8.51 57.28 8.48C57.97 8.45 58.57 8.65 59.00 9.00C59.43 9.35 59.74 9.90 59.87 10.56C60.01 11.22 59.97 12.05 59.81 12.97C59.64 13.90 59.31 14.96 58.87 16.10C58.43 17.24 57.84 18.50 57.17 19.81C56.50 21.12 55.70 22.53 54.86 23.98C54.02 25.43 53.09 26.94 52.13 28.51C51.17 30.07 50.12 31.75 49.09 33.36C48.05 34.98 46.96 36.64 45.93 38.22C44.89 39.80 43.84 41.38 42.87 42.85C41.90 44.32 40.95 45.76 40.10 47.05C39.25 48.33 38.45 49.54 37.76 50.58C37.08 51.62 36.47 52.53 35.99 53.26C35.51 53.98 35.13 54.56 34.88 54.93C34.63 55.31 34.56 55.41 34.50 55.50Z"/></svg>Veloy Fernandes</a>
+    <nav class="site-nav" id="site-nav" aria-label="Page">
+      <a href="https://github.com/VeloyFernandes/Linux_Local_CCTV_Viewer">Source code</a>
+      <a class="all" href="./#work">All projects</a>
+    </nav>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
   </div>
-</div>
+</header>
+
+<div class="intro"><h1>Linux CCTV viewer.</h1> A browser demo with synthetic feeds. The real app is a Python and PySide6 program for ONVIF cameras.</div>
 
 <div class="toolbar" role="toolbar" aria-label="Monitor">
   <button type="button" id="tSide" aria-pressed="true">☰ Cameras</button>
@@ -237,6 +238,7 @@
 <div class="menu" id="menu" role="menu"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<script src="assets/site.js"></script>
 <script>
 (function () {
   'use strict';
