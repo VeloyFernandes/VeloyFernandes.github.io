@@ -17,13 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
-  (function () {
-    try {
-      var t = localStorage.getItem('theme');
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
-  })();
+  document.documentElement.setAttribute('data-theme', window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 </script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/styles.css">
@@ -469,7 +463,7 @@
 <footer class="site-foot">
   <div>
     <p>Upgrading Biogas CO₂ to Green Methanol via Wind and Solar-Powered Alkaline Electrolysis. Aung Kyawo, Veloy Fernandes and Denizhan Arslanbek. MIT License.</p>
-    <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis">Source code</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis/blob/main/Wind_Solar_v24.ipynb">Notebook</a><a href="../#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis">Source code</a><a href="https://github.com/VeloyFernandes/Upgrading-Biogas-CO2-to-Green-Methanol-via-Wind-Solar-Powered-Alkaline-Electrolysis/blob/main/Wind_Solar_v24.ipynb">Notebook</a><a href="../#contact">Contact</a><a href="../privacy.html">Privacy and legal notes</a></nav>
   </div>
 </footer>
 
