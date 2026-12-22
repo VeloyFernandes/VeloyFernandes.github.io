@@ -165,7 +165,9 @@
     h1 { font-size: clamp(2.2rem, 10.5vw, 2.8rem); }
     .role { font-size: 1.1rem; }
     .lede { font-size: 1rem; margin-bottom: 1.5rem; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .actions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }
+    .actions > * { grid-column: span 2; }
+    .hero .actions > :nth-child(-n+2) { grid-column: span 3; }
     .btn { text-align: center; padding: 0.75rem 0.75rem; min-height: 44px; }
     .facts { gap: 1rem 1.25rem; margin-top: 2rem; padding-top: 1rem; }
     .facts dd { font-size: 0.9rem; }
@@ -188,7 +190,6 @@
 
     /* Contact */
     .msg .pair { grid-template-columns: 1fr; gap: 0; }
-    .msg .actions { grid-template-columns: 1fr 1fr; }
     .msg .actions button { grid-column: 1 / -1; }
     footer .wrap { flex-direction: column; padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
   }
@@ -213,7 +214,7 @@
   ],
   "address": { "@type": "PostalAddress", "addressLocality": "Esbjerg", "addressCountry": "DK" },
   "knowsAbout": ["Computational fluid dynamics", "Heat transfer", "Process simulation", "OpenFOAM", "Ansys Fluent", "Aspen Plus", "DWSIM"],
-  "sameAs": ["https://www.linkedin.com/in/veloy/", "https://github.com/VeloyFernandes"]
+  "sameAs": ["https://www.linkedin.com/in/veloy/", "https://github.com/VeloyFernandes", "https://vbn.aau.dk/en/persons/vfe/"]
 }
 </script>
 </head>
@@ -245,6 +246,7 @@
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn" href="https://www.linkedin.com/in/veloy/">LinkedIn</a>
         <a class="btn" href="https://github.com/VeloyFernandes">GitHub</a>
+        <a class="btn" href="https://vbn.aau.dk/en/persons/vfe/">AAU profile</a>
       </div>
       <dl class="facts">
         <div><dt>Current role</dt><dd>Research Assistant, Aalborg University</dd></div>
@@ -376,6 +378,7 @@
           <button class="btn solid" type="submit">Send message</button>
           <a class="btn" href="https://www.linkedin.com/in/veloy/">LinkedIn</a>
           <a class="btn" href="https://github.com/VeloyFernandes">GitHub</a>
+          <a class="btn" href="https://vbn.aau.dk/en/persons/vfe/">AAU profile</a>
         </div>
       </form>
       <p class="formnote">I use your details only to answer you. FormSubmit delivers the message to my email. This site uses no cookies or tracking. <a href="privacy.html">Privacy and legal notes</a></p>
